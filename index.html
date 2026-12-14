@@ -5,488 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loja</title>
 <style>
-  :root {
-    --cor: #1a7f3c;
-    --cor-escura: #14612e;
-    --fundo: #f5f6f8;
-    --card: #ffffff;
-    --texto: #1f2937;
-    --muted: #6b7280;
-    --borda: #e5e7eb;
-  }
-
+  :root { --cor: #1a7f3c; --cor-escura: #14612e; --fundo: #f6f6f4; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--fundo);
-    color: var(--texto);
-  }
+  body { margin: 0; font-family: Arial, sans-serif; background: var(--fundo); color: #222; }
 
-  /* BANNER */
-  header.banner {
-    background: var(--cor);
-    color: #fff;
-    padding: 32px 16px;
-    text-align: center;
-    background-size: cover;
-    background-position: center;
-  }
-  header.banner img.logo {
-    max-height: 76px;
-    max-width: 220px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 10px;
-  }
-  header.banner h1 { margin: 0; font-size: 28px; letter-spacing: -0.3px; }
-  header.banner p { margin: 6px 0 0; opacity: .92; font-size: 15px; }
-
-  /* BARRA SUPERIOR E CATEGORIAS */
-  .barra {
-    position: sticky;
-    top: 0;
-    background: rgba(255, 255, 255, .96);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
-    padding: 10px 12px;
-    z-index: 10;
-  }
-  .barra .linha {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    max-width: 1060px;
-    margin: 0 auto;
-  }
-  .barra input {
-    flex: 1;
-    padding: 10px 12px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-    transition: border-color .2s;
-  }
-  .barra input:focus { border-color: var(--cor); }
-  .btn-carrinho {
-    background: var(--cor);
-    color: #fff;
-    border: 0;
-    border-radius: 10px;
-    padding: 10px 15px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background .2s;
-  }
-  .btn-carrinho:hover { background: var(--cor-escura); }
-
-  .categorias {
-    max-width: 1060px;
-    margin: 10px auto 0;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .categorias::-webkit-scrollbar { display: none; }
-  .categorias button {
-    white-space: nowrap;
-    border: 1px solid var(--cor);
-    background: #fff;
-    color: var(--cor);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .2s;
-  }
-  .categorias button.ativa,
-  .categorias button:hover {
-    background: var(--cor);
-    color: #fff;
-  }
-
-  /* VITRINE */
-  main {
-    max-width: 1060px;
-    margin: 20px auto;
-    padding: 0 12px 90px;
-  }
-  .secao { margin-bottom: 32px; }
-  .secao-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 0 0 14px;
-    border-bottom: 2px solid var(--cor);
-    padding-bottom: 6px;
-  }
-  .secao-topo h2 {
-    margin: 0;
-    font-size: 20px;
-    color: var(--cor-escura);
-  }
-  .secao-topo button {
-    background: none;
-    border: 0;
-    color: var(--cor);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-
-  .grade {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  @media (max-width: 850px) {
-    .grade { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .grade { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  }
-
-  /* CARD DO PRODUTO */
-  .card {
-    background: var(--card);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,.06);
-    border: 1px solid var(--borda);
-    display: flex;
-    flex-direction: column;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0,0,0,.1);
-  }
-  .card-img-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #f0f1f3;
-    cursor: pointer;
-    overflow: hidden;
-  }
-  .card-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .25s ease;
-  }
-  .card:hover .card-img-wrap img { transform: scale(1.03); }
-
-  .badges {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 4px;
-    pointer-events: none;
-  }
-  .badge-tag {
-    background: var(--cor);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.2);
-  }
-  .badge-fotos {
-    background: rgba(17, 24, 39, .72);
-    color: #fff;
-    font-size: 11px;
-    padding: 3px 7px;
-    border-radius: 6px;
-    margin-left: auto;
-  }
-  .badge-esgotado {
-    position: absolute;
-    inset: 0;
-    background: rgba(255,255,255,.72);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    color: #b91c1c;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
-
-  .card .info {
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    flex: 1;
-  }
-  .card .marca {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .4px;
-    color: var(--muted);
-  }
-  .card .nome {
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1.25;
-    cursor: pointer;
-    color: var(--texto);
-  }
-  .card .nome:hover { color: var(--cor); }
-  .card .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .card .meta span {
-    background: #f3f4f6;
-    padding: 2px 7px;
-    border-radius: 5px;
-  }
-  .card .precos {
-    margin-top: 4px;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .preco-antigo {
-    text-decoration: line-through;
-    color: #9ca3af;
-    font-size: 13px;
-  }
-  .preco {
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--cor-escura);
-  }
-
-  .card .acoes {
-    margin-top: auto;
-    padding-top: 8px;
-    display: flex;
-    gap: 6px;
-  }
-  .card button.add {
-    flex: 1;
-    background: var(--cor);
-    color: #fff;
-    border: 0;
-    padding: 9px 10px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background .2s;
-  }
-  .card button.add:hover:not(:disabled) { background: var(--cor-escura); }
-  .card button.add:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-  .card button.ver-detalhe {
-    background: #f3f4f6;
-    color: var(--texto);
-    border: 1px solid var(--borda);
-    padding: 9px 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .card button.ver-detalhe:hover { background: #e5e7eb; }
-
-  /* MODAL DE DETALHES + GALERIA */
-  .modal-fundo {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.6);
-    z-index: 30;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .modal-fundo.aberto { display: flex; }
-  .modal-produto {
-    background: #fff;
-    width: min(820px, 100%);
-    max-height: 92vh;
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 20px 40px rgba(0,0,0,.25);
-    animation: surgir .18s ease;
-  }
-  @keyframes surgir {
-    from { opacity: 0; transform: scale(.97); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .modal-topo {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--borda);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .modal-topo span { font-size: 13px; color: var(--muted); font-weight: 600; }
-  .modal-fechar {
-    background: #f3f4f6;
-    border: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    color: var(--texto);
-  }
-  .modal-corpo {
-    padding: 18px;
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-  @media (max-width: 700px) {
-    .modal-corpo { grid-template-columns: 1fr; gap: 16px; }
-  }
-
-  .galeria-principal {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #f3f4f6;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--borda);
-  }
-  .galeria-principal img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .galeria-seta {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255,255,255,.88);
-    border: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,.18);
-  }
-  .galeria-seta.esq { left: 8px; }
-  .galeria-seta.dir { right: 8px; }
-
-  .galeria-thumbs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .galeria-thumbs button {
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    overflow: hidden;
-    aspect-ratio: 1 / 1;
-    cursor: pointer;
-    background: #f3f4f6;
-  }
-  .galeria-thumbs button.ativa { border-color: var(--cor); }
-  .galeria-thumbs img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .detalhe-info {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .detalhe-info h2 { margin: 0; font-size: 22px; line-height: 1.25; }
-  .detalhe-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-  .detalhe-pill {
-    font-size: 12px;
-    background: #f3f4f6;
-    border: 1px solid var(--borda);
-    padding: 4px 10px;
-    border-radius: 20px;
-    color: var(--texto);
-  }
-  .detalhe-pill strong { color: var(--muted); font-weight: 600; }
-  .detalhe-preco {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--cor-escura);
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin: 4px 0;
-  }
-  .detalhe-desc {
-    font-size: 14px;
-    line-height: 1.55;
-    color: #374151;
-    white-space: pre-line;
-    background: #f9fafb;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid var(--borda);
-  }
-  .btn-modal-add {
-    margin-top: auto;
-    background: var(--cor);
-    color: #fff;
-    border: 0;
-    padding: 13px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-modal-add:hover:not(:disabled) { background: var(--cor-escura); }
-  .btn-modal-add:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-
-  /* CARRINHO LATERAL */
+  header.banner { background: var(--cor); color: #fff; padding: 28px 16px; text-align: center; background-size: cover; background-position: center; }
+  header.banner img.logo { max-height: 70px; display: block; margin: 0 auto 8px; }
+  header.banner h1 { margin: 0; font-size: 28px; }
+  header.banner p { margin: 6px 0 0; opacity: .95; }
+  .barra { position: sticky; top: 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 10px 12px; z-index: 10; }
+  .barra .linha { display: flex; gap: 8px; align-items: center; max-width: 1000px; margin: 0 auto; }
+  .barra input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+  .btn-carrinho { background: var(--cor); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 15px; cursor: pointer; }
+  .categorias { max-width: 1000px; margin: 8px auto 0; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .categorias button { white-space: nowrap; border: 1px solid var(--cor); background: #fff; color: var(--cor); padding: 6px 14px; border-radius: 20px; cursor: pointer; }
+  .categorias button.ativa { background: var(--cor); color: #fff; }
+  main { max-width: 1000px; margin: 16px auto; padding: 0 12px 80px; }
+  .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 700px) { .grade { grid-template-columns: repeat(2, 1fr); } }
+  .secao { margin-bottom: 28px; }
+  .secao-topo { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 10px; border-bottom: 2px solid var(--cor); padding-bottom: 4px; }
+  .secao-topo h2 { margin: 0; font-size: 20px; color: var(--cor-escura); }
+  .secao-topo button { background: none; border: 0; color: var(--cor); font-size: 14px; cursor: pointer; text-decoration: underline; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.1); display: flex; flex-direction: column; }
+  .card img { width: 100%; height: 140px; object-fit: cover; background: #eee; }
+  .card .info { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card .nome { font-weight: bold; }
+  .card .tag { font-size: 12px; color: var(--cor); }
+  .card .peso { font-size: 12px; color: #777; }
+  .preco-antigo { text-decoration: line-through; color: #999; margin-right: 6px; }
+  .preco { font-weight: bold; color: var(--cor-escura); }
+  .card button.add { margin-top: auto; background: var(--cor); color: #fff; border: 0; padding: 9px; border-radius: 8px; cursor: pointer; }
+  .card button.add:disabled { background: #bbb; cursor: not-allowed; }
   .fundo-escuro { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; }
   .painel { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: #fff; z-index: 21; display: none; flex-direction: column; }
   .painel.aberto, .fundo-escuro.aberto { display: flex; }
-  .painel header { padding: 14px 16px; background: var(--cor); color: #fff; display: flex; justify-content: space-between; align-items: center; }
-  .painel .corpo { padding: 14px 16px; overflow-y: auto; flex: 1; }
-  .item-carrinho { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #eee; }
-  .qtd { display: flex; align-items: center; gap: 6px; }
-  .qtd button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc; background: #fff; cursor: pointer; font-weight: bold; }
+  .painel header { padding: 14px; background: var(--cor); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .painel .corpo { padding: 14px; overflow-y: auto; flex: 1; }
+  .item-carrinho { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .qtd button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc; background: #fff; cursor: pointer; }
   .painel label { display: block; margin-top: 10px; font-size: 14px; font-weight: bold; }
-  .painel input[type=text], .painel input[type=tel], .painel textarea { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; margin-top: 4px; }
+  .painel input[type=text], .painel input[type=tel], .painel textarea { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
   .pagamento label { font-weight: normal; display: block; margin: 6px 0; }
   .caixa-bizum { background: #eef7f0; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 14px; display: none; }
   .caixa-bizum img { max-width: 160px; display: block; margin: 8px auto 0; }
   .total { font-size: 18px; font-weight: bold; margin-top: 12px; }
-  .btn-enviar { width: 100%; margin-top: 14px; background: #25d366; color: #fff; border: 0; padding: 13px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn-enviar { width: 100%; margin-top: 12px; background: #25d366; color: #fff; border: 0; padding: 13px; border-radius: 10px; font-size: 16px; cursor: pointer; }
   .vazio { text-align: center; color: #777; padding: 30px 0; }
 </style>
 </head>
@@ -500,7 +64,7 @@
 
 <div class="barra">
   <div class="linha">
-    <input type="search" id="busca" placeholder="Buscar producto, marca o color...">
+    <input type="search" id="busca" placeholder="Buscar produto...">
     <button class="btn-carrinho" id="abrirCarrinho">Carrito (<span id="contador">0</span>)</button>
   </div>
   <div class="categorias" id="categorias"></div>
@@ -510,34 +74,6 @@
   <div id="grade"></div>
 </main>
 
-<!-- MODAL DETALHES DO PRODUTO E GALERIA -->
-<div class="modal-fundo" id="modalFundo">
-  <div class="modal-produto" role="dialog" aria-modal="true">
-    <div class="modal-topo">
-      <span id="modalCategoria"></span>
-      <button class="modal-fechar" id="modalFechar" aria-label="Cerrar">×</button>
-    </div>
-    <div class="modal-corpo">
-      <div>
-        <div class="galeria-principal">
-          <img id="galeriaImgPrincipal" src="" alt="">
-          <button class="galeria-seta esq" id="galeriaAnt" style="display:none">‹</button>
-          <button class="galeria-seta dir" id="galeriaProx" style="display:none">›</button>
-        </div>
-        <div class="galeria-thumbs" id="galeriaThumbs"></div>
-      </div>
-      <div class="detalhe-info">
-        <div class="detalhe-badges" id="modalBadges"></div>
-        <h2 id="modalNome"></h2>
-        <div class="detalhe-preco" id="modalPreco"></div>
-        <div class="detalhe-desc" id="modalDesc" style="display:none"></div>
-        <button class="btn-modal-add" id="modalAddBtn">Añadir al carrito</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PAINEL DO CARRINHO -->
 <div class="fundo-escuro" id="fundo"></div>
 <aside class="painel" id="painel">
   <header><strong>Tu pedido</strong><button id="fechar" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></header>
@@ -577,19 +113,9 @@ const CONFIG = {
 let produtos = [];
 let carrinho = {};
 let categoriaAtual = "Todos";
-let galeriaAtual = { fotos: [], indice: 0 };
 
 const $ = id => document.getElementById(id);
 const dinheiro = n => n.toFixed(2).replace(".", ",") + " " + CONFIG.moeda;
-
-function escurecerCor(hex, pct) {
-  const num = parseInt(hex.replace("#", ""), 16);
-  if (isNaN(num)) return hex;
-  const r = Math.max(0, ((num >> 16) & 255) - pct);
-  const g = Math.max(0, ((num >> 8) & 255) - pct);
-  const b = Math.max(0, (num & 255) - pct);
-  return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
-}
 
 function num(v) {
   if (v === undefined || v === null) return 0;
@@ -618,60 +144,33 @@ function lerCSV(texto) {
   return linhas;
 }
 
-function pegarColuna(linha, cab, ...nomes) {
-  for (const n of nomes) {
-    const idx = cab.indexOf(n);
-    if (idx !== -1 && linha[idx] !== undefined && linha[idx].trim() !== "") {
-      return linha[idx].trim();
-    }
-  }
-  return "";
-}
-
 async function carregar() {
   try {
     const r = await fetch(CONFIG.linkPlanilha);
     const linhas = lerCSV(await r.text());
     const cab = linhas[0].map(h => h.trim().toLowerCase());
-
-    produtos = linhas.slice(1).map((l, i) => {
-      const thumb = pegarColuna(l, cab, "thumbnail", "foto");
-      const img1 = pegarColuna(l, cab, "image1", "imagem1", "imagen1");
-      const img2 = pegarColuna(l, cab, "image2", "imagem2", "imagen2");
-      const img3 = pegarColuna(l, cab, "image3", "imagem3", "imagen3");
-      const fotos = [thumb, img1, img2, img3].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
-
-      return {
-        id: i,
-        nome: pegarColuna(l, cab, "name", "nombre", "nome"),
-        categoria: pegarColuna(l, cab, "category", "categoria", "categoría") || "Otros",
-        preco: num(pegarColuna(l, cab, "price", "precio", "preco")),
-        desconto: num(pegarColuna(l, cab, "discounted price", "descuento", "desconto")),
-        peso: pegarColuna(l, cab, "weight", "peso"),
-        tag: pegarColuna(l, cab, "tag", "etiqueta"),
-        marca: pegarColuna(l, cab, "brand", "marca"),
-        cor: pegarColuna(l, cab, "color", "cor"),
-        descricao: pegarColuna(l, cab, "description", "descripcion", "descripción", "descricao"),
-        estoque: pegarColuna(l, cab, "stock", "estoque"),
-        disp: (pegarColuna(l, cab, "availability", "disponibilidad", "disponibilidade") || "show").toLowerCase(),
-        fotos: fotos
-      };
-    }).filter(p => p.nome && !p.disp.startsWith("hide"));
-
+    const col = nome => cab.indexOf(nome);
+    produtos = linhas.slice(1).map((l, i) => ({
+      id: i,
+      nome: (l[col("name")] || "").trim(),
+      categoria: (l[col("category")] || "Otros").trim(),
+      preco: num(l[col("price")]),
+      desconto: num(l[col("discounted price")]),
+      peso: (l[col("weight")] || "").trim(),
+      tag: (l[col("tag")] || "").trim(),
+      estoque: (l[col("stock")] || "").trim(),
+      disp: (l[col("availability")] || "show").trim().toLowerCase(),
+      foto: (l[col("foto")] || l[col("thumbnail")] || "").trim()
+    })).filter(p => p.nome && !p.disp.startsWith("hide"));
     montarCategorias();
     desenhar();
   } catch (e) {
-    $("grade").innerHTML = '<p class="vazio">No se pudo cargar la tienda. Revisa el link de la hoja.</p>';
+    $("grade").innerHTML = '<p class="vazio">No se pudo cargar la carta. Revisa el link de la hoja.</p>';
   }
 }
 
-function precoFinal(p) {
-  return p.desconto > 0 && p.desconto < p.preco ? p.desconto : p.preco;
-}
-
-function esgotado(p) {
-  return p.disp.startsWith("out") || (p.estoque !== "" && num(p.estoque) <= 0 && /^\d+$/.test(p.estoque));
-}
+function precoFinal(p) { return p.desconto > 0 && p.desconto < p.preco ? p.desconto : p.preco; }
+function esgotado(p) { return p.disp.startsWith("out") || (p.estoque !== "" && num(p.estoque) <= 0 && /^\d+$/.test(p.estoque)); }
 
 function montarCategorias() {
   const cats = ["Todos", ...new Set(produtos.map(p => p.categoria))];
@@ -687,86 +186,131 @@ function montarCategorias() {
 
 function desenhar() {
   const termo = $("busca").value.trim().toLowerCase();
-  const lista = produtos.filter(p => {
-    if (!termo) return categoriaAtual === "Todos" || p.categoria === categoriaAtual;
-    return (
-      p.nome.toLowerCase().includes(termo) ||
-      p.marca.toLowerCase().includes(termo) ||
-      p.cor.toLowerCase().includes(termo) ||
-      p.descricao.toLowerCase().includes(termo)
-    );
-  });
-
+  const lista = produtos.filter(p =>
+    (termo ? p.nome.toLowerCase().includes(termo) : (categoriaAtual === "Todos" || p.categoria === categoriaAtual)));
   const alvo = $("grade");
-  alvo.innerHTML = lista.length ? "" : '<p class="vazio">No hay productos que coincidan con tu búsqueda.</p>';
-
+  alvo.innerHTML = lista.length ? "" : '<p class="vazio">No hay productos.</p>';
   const grupos = {};
   lista.forEach(p => { (grupos[p.categoria] = grupos[p.categoria] || []).push(p); });
-
   Object.keys(grupos).forEach(cat => {
     const todos = categoriaAtual !== "Todos" || termo;
     const itens = todos ? grupos[cat] : grupos[cat].slice(0, 4);
-
     const secao = document.createElement("section");
     secao.className = "secao";
-
     const topo = document.createElement("div");
     topo.className = "secao-topo";
     topo.innerHTML = '<h2>' + cat + '</h2>';
-
     if (!todos && grupos[cat].length > 4) {
       const ver = document.createElement("button");
       ver.textContent = "Ver todos (" + grupos[cat].length + ")";
-      ver.onclick = () => { categoriaAtual = cat; montarCategorias(); desenhar(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      ver.onclick = () => { categoriaAtual = cat; montarCategorias(); desenhar(); window.scrollTo(0, 0); };
       topo.appendChild(ver);
     }
-
     secao.appendChild(topo);
-
     const grade = document.createElement("div");
     grade.className = "grade";
     secao.appendChild(grade);
     alvo.appendChild(secao);
-
     itens.forEach(p => {
-      const d = document.createElement("div");
-      d.className = "card";
-      const semEstoque = esgotado(p);
-      const antigo = precoFinal(p) !== p.preco ? '<span class="preco-antigo">' + dinheiro(p.preco) + '</span>' : "";
-      const imgCapa = p.fotos[0] || "";
-
-      const metaItens = [];
-      if (p.cor) metaItens.push('<span>Color: ' + p.cor + '</span>');
-      if (p.peso) metaItens.push('<span>' + p.peso + '</span>');
-
-      d.innerHTML =
-        '<div class="card-img-wrap">' +
-          (imgCapa ? '<img src="' + imgCapa + '" alt="' + p.nome + '" loading="lazy">' : '<img alt="">') +
-          '<div class="badges">' +
-            (p.tag ? '<span class="badge-tag">' + p.tag + '</span>' : '<span></span>') +
-            (p.fotos.length > 1 ? '<span class="badge-fotos">📷 ' + p.fotos.length + '</span>' : '') +
-          '</div>' +
-          (semEstoque ? '<div class="badge-esgotado">Agotado</div>' : '') +
-        '</div>' +
-        '<div class="info">' +
-          (p.marca ? '<span class="marca">' + p.marca + '</span>' : '') +
-          '<span class="nome">' + p.nome + '</span>' +
-          (metaItens.length ? '<div class="meta">' + metaItens.join("") + '</div>' : '') +
-          '<div class="precos">' + antigo + '<span class="preco">' + dinheiro(precoFinal(p)) + '</span></div>' +
-          '<div class="acoes">' +
-            '<button class="add" ' + (semEstoque ? "disabled" : "") + '>' + (semEstoque ? "Agotado" : "Añadir") + '</button>' +
-            '<button class="ver-detalhe" title="Ver detalles">Ver</button>' +
-          '</div>' +
-        '</div>';
-
-      d.querySelector(".card-img-wrap").onclick = () => abrirProduto(p);
-      d.querySelector(".nome").onclick = () => abrirProduto(p);
-      d.querySelector(".ver-detalhe").onclick = () => abrirProduto(p);
-      d.querySelector("button.add").onclick = () => adicionar(p.id);
-      grade.appendChild(d);
+    const d = document.createElement("div");
+    d.className = "card";
+    const antigo = precoFinal(p) !== p.preco ? '<span class="preco-antigo">' + dinheiro(p.preco) + '</span>' : "";
+    d.innerHTML =
+      (p.foto ? '<img src="' + p.foto + '" alt="">' : '<img alt="">') +
+      '<div class="info">' +
+      (p.tag ? '<span class="tag">' + p.tag + '</span>' : "") +
+      '<span class="nome">' + p.nome + '</span>' +
+      (p.peso ? '<span class="peso">' + p.peso + '</span>' : "") +
+      '<span>' + antigo + '<span class="preco">' + dinheiro(precoFinal(p)) + '</span></span>' +
+      '<button class="add" ' + (esgotado(p) ? "disabled" : "") + '>' + (esgotado(p) ? "Agotado" : "Añadir") + '</button>' +
+      '</div>';
+    d.querySelector("button").onclick = () => adicionar(p.id);
+    grade.appendChild(d);
     });
   });
 }
 
-/* GALERIA E MODAL DO PRODUTO */
-function renderizarGaleria()
+function adicionar(id) { carrinho[id] = (carrinho[id] || 0) + 1; atualizar(); }
+function mudar(id, delta) {
+  carrinho[id] = (carrinho[id] || 0) + delta;
+  if (carrinho[id] <= 0) delete carrinho[id];
+  atualizar();
+}
+
+function totalCarrinho() {
+  return Object.keys(carrinho).reduce((s, id) => s + precoFinal(produtos[id]) * carrinho[id], 0);
+}
+
+function atualizar() {
+  const ids = Object.keys(carrinho);
+  $("contador").textContent = ids.reduce((s, id) => s + carrinho[id], 0);
+  if (!ids.length) { $("itens").innerHTML = '<p class="vazio">Tu carrito está vacío.</p>'; }
+  else {
+    $("itens").innerHTML = "";
+    ids.forEach(id => {
+      const p = produtos[id];
+      const d = document.createElement("div");
+      d.className = "item-carrinho";
+      d.innerHTML = '<div><div>' + p.nome + '</div><small>' + dinheiro(precoFinal(p)) + '</small></div>' +
+        '<div class="qtd"><button>−</button> ' + carrinho[id] + ' <button>+</button></div>';
+      const bs = d.querySelectorAll("button");
+      bs[0].onclick = () => mudar(id, -1);
+      bs[1].onclick = () => mudar(id, 1);
+      $("itens").appendChild(d);
+    });
+  }
+  $("total").textContent = "Total: " + dinheiro(totalCarrinho());
+}
+
+function abrir(sim) {
+  $("painel").classList.toggle("aberto", sim);
+  $("fundo").classList.toggle("aberto", sim);
+}
+
+function mostrarBizum() {
+  const bizum = document.querySelector('input[name=pag]:checked').value === "Bizum";
+  const cx = $("caixaBizum");
+  cx.style.display = bizum ? "block" : "none";
+  cx.innerHTML = "Paga por Bizum al número <strong>" + CONFIG.bizumNumero + "</strong> e indica tu nombre en el concepto." +
+    (CONFIG.bizumQR ? '<img src="' + CONFIG.bizumQR + '" alt="QR Bizum">' : "");
+}
+
+function enviar() {
+  const ids = Object.keys(carrinho);
+  if (!ids.length) return alert("Tu carrito está vacío.");
+  const nome = $("nome").value.trim(), tel = $("telefone").value.trim(), end = $("endereco").value.trim();
+  if (!nome || !tel || !end) return alert("Rellena nombre, teléfono y dirección.");
+  const pag = document.querySelector('input[name=pag]:checked').value;
+  let msg = "*Nuevo pedido - " + CONFIG.nomeLoja + "*\n\n";
+  ids.forEach(id => {
+    const p = produtos[id];
+    msg += carrinho[id] + " x " + p.nome + " - " + dinheiro(precoFinal(p) * carrinho[id]) + "\n";
+  });
+  msg += "\n*Total: " + dinheiro(totalCarrinho()) + "*\n";
+  msg += "Pago: " + pag + "\n\n";
+  msg += "Nombre: " + nome + "\nTeléfono: " + tel + "\nDirección: " + end + "\n";
+  if ($("obs").value.trim()) msg += "Obs: " + $("obs").value.trim() + "\n";
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function iniciar() {
+  document.title = CONFIG.nomeLoja;
+  document.documentElement.style.setProperty("--cor", CONFIG.corPrincipal);
+  $("tituloLoja").textContent = CONFIG.nomeLoja;
+  $("fraseLoja").textContent = CONFIG.frase;
+  if (CONFIG.logo) { $("logo").src = CONFIG.logo; $("logo").style.display = "block"; }
+  if (CONFIG.imagemBanner) $("banner").style.backgroundImage = "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('" + CONFIG.imagemBanner + "')";
+  $("busca").oninput = desenhar;
+  $("abrirCarrinho").onclick = () => abrir(true);
+  $("fechar").onclick = () => abrir(false);
+  $("fundo").onclick = () => abrir(false);
+  $("enviar").onclick = enviar;
+  document.querySelectorAll("input[name=pag]").forEach(r => r.onchange = mostrarBizum);
+  mostrarBizum();
+  atualizar();
+  carregar();
+}
+iniciar();
+</script>
+</body>
+</html>
